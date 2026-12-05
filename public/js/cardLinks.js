@@ -1,4 +1,4 @@
-/* Enhance cards after the editor rebuilds them. */
+/* Enhance cards after the public data is rendered. */
 window.addEventListener('portfolio-data-rendered', () => {
   document.querySelectorAll('.projects .magic-bento-card').forEach(card => {
     const link = card.querySelector('a');
@@ -10,8 +10,7 @@ window.addEventListener('portfolio-data-rendered', () => {
     link.setAttribute('aria-label', profile ? 'Perfil de GitHub' : 'Ver código de ' + card.querySelector('h2').textContent);
   });
   document.querySelectorAll('#certifications-grid .magic-bento-card').forEach((card, i) => {
-    if (!card.hasAttribute('onclick')) return;
-    card.removeAttribute('onclick');
+    if (!card.hasAttribute('data-has-certificate') || card.querySelector('a')) return;
     const url = globalData?.certifications?.[i]?.url?.trim();
     if (!url || url.startsWith('#')) return;
     const link = document.createElement('a');
